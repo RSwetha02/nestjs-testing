@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 6,
+  "product": "maayan-forge",
+  "copilotTaskFormat": "skills",
+  "version": "0.1.0-beta.5",
+  "sourceCommit": "18028be485b8c856ec13b72647b43ec0d11cbfb8",
+  "profile": "backend-nestjs-delivery",
+  "agents": [
+    "copilot"
+  ],
+  "skills": [
+    "nestjs-service-delivery",
+    "backend-testing",
+    "backend-handoff",
+    "backend-review-checklist",
+    "api-resilience",
+    "project-setup",
+    "refactor-safely",
+    "dependency-upgrade",
+    "compliance-check",
+    "adr-writer",
+    "qa-validation",
+    "code-review-checklist",
+    "github-handoff",
+    "accessibility",
+    "browser-support-matrix",
+    "clickable-prototype",
+    "design-handoff",
+    "design-system-foundation",
+    "design-tokens-pipeline",
+    "forms-and-validation",
+    "frontend-testing",
+    "responsive-and-state-design",
+    "seo-and-web-metadata",
+    "ui-content-and-microcopy",
+    "ux-flow-design",
+    "ux-research-and-validation",
+    "visual-ui-audit"
+  ],
+  "resources": {
+    "nestjs-service-delivery": [
+      "references/backend-standards.md"
+    ],
+    "backend-testing": [
+      "references/nestjs.md"
+    ],
+    "backend-handoff": [
+      "references/nestjs.md"
+    ],
+    "backend-review-checklist": [
+      "references/nestjs.md"
+    ],
+    "qa-validation": [
+      "references/web-quality.md",
+      "references/frontend-security-forms.md",
+      "references/component-contracts.md",
+      "references/api-data-tables.md",
+      "references/css-standards.md",
+      "references/website-discoverability.md"
+    ],
+    "clickable-prototype": [
+      "references/usability-evaluation.md"
+    ],
+    "design-handoff": [
+      "references/github-issue-handoff.md",
+      "references/visual-spec-page.md"
+    ],
+    "design-system-foundation": [
+      "references/website-direction.md",
+      "references/component-state-specification.md"
+    ],
+    "ux-flow-design": [
+      "references/discovery-and-architecture.md"
+    ]
+  },
+  "adapters": [
+    {
+      "id": "backend",
+      "name": "maayan-forge-backend-developer"
+    },
+    {
+      "id": "qa-execute",
+      "name": "maayan-forge-qa-engineer"
+    },
+    {
+      "id": "review",
+      "name": "maayan-forge-reviewer"
+    },
+    {
+      "id": "qa",
+      "name": "maayan-forge-qa-reviewer"
+    }
+  ],
+  "qualityGates": false,
+  "maturity": "experimental",
+  "discoveryStatus": "untested",
+  "files": {
+    ".github/agents/maayan-forge-backend-developer.agent.md": "0a2a2a58ae02b6733236083149ef1f0958b6bc736ed3d4e8f45e0db064b65bc3",
+    ".github/agents/maayan-forge-delivery-lead.agent.md": "27e5af7e5beea1f209738a2417db17f592bc4a711395c52864bc7c4baf758df7",
+    ".github/agents/maayan-forge-qa-engineer.agent.md": "00b82d5004cf2205af7a34d6efe4aa5e6a5041109de726fc2365261af22036ca",
+    ".github/agents/maayan-forge-qa-reviewer.agent.md": "0cfbf3aa25464b6195888632925ce453014ddfa9061802fb8854f32382c38fbc",
+    ".github/agents/maayan-forge-reviewer.agent.md": "0fb451bc29f38a7a6cd20ca296586d44e2617b294d38699ec67674f3646e3acc",
+    ".github/instructions/maayan-forge-routing.instructions.md": "3d238175674649df23abdfc3cd6e38f9fce652077659c42f4c090ea0c48ff97e",
+    ".github/skills/accessibility/SKILL.md": "97c542fcfd8a6e011eed2645f2193275120c3764a412ad5aa3d6f1a247bbd3bf",
+    ".github/skills/adr-writer/SKILL.md": "714edd84d9da01050053203cf0d8e9fe885fa9371336b2c7ab0e03b55cb5aea5",
+    ".github/skills/api-resilience/SKILL.md": "7a867f2521b90ba3a5557afd875316dd15594f2898682db5b706ef9bda595119",
+    ".github/skills/backend-handoff/SKILL.md": "d634b3805f1c8a80f8a03fc9de3c398492d1c01fe5b564b61c61cde2ac7f40e0",
+    ".github/skills/backend-handoff/references/nestjs.md": "106461c4919ef144bdd5eb215b01aef005215d2e6f29d624da2790ec95479fb4",
+    ".github/skills/backend-review-checklist/SKILL.md": "61d13634cd0d0de2a3fb62e81a001c18a09d2247530735eaeac54d7ba2f4434c",
+    ".github/skills/backend-review-checklist/references/nestjs.md": "0133f7eab293526d4c5268c2e2b9754687af002d210ae5b458594f38ed9e1740",
+    ".github/skills/backend-testing/SKILL.md": "ce3be8c3160339e0d4b4697eaa0b8036bb360df61e565326ab310c30795c5d8c",
+    ".github/skills/backend-testing/references/nestjs.md": "b2f7cb9fcb64f3d6a3c81fa02099a4cdebf0e220d296ce0317ae13dd8b0126ae",
+    ".github/skills/browser-support-matrix/SKILL.md": "7b504e95aeb5b1d92d71ad196d74d0929d538206255582c2e96c0197dcbf8119",
+    ".github/skills/clickable-prototype/SKILL.md": "5078fb4d2ed711d2adf8a7e3e6e3f14e4981d3e06acba423f1b901b82b4ee576",
+    ".github/skills/clickable-prototype/references/usability-evaluation.md": "a09f92fc584c58e6b80ec69250f668a22df669d4acf4bbd2a2f478fdd21195ae",
+    ".github/skills/code-review-checklist/SKILL.md": "e2b3414ee304a10b7cfa917d3ba3d28b42b72440c64b6124721f6231dad34850",
+    ".github/skills/compliance-check/SKILL.md": "b85f53d213ac76682ea42fba4905384adab4917a6f737897ce9b1669d5e814e7",
+    ".github/skills/dependency-upgrade/SKILL.md": "37b6d7716fd6b98fb942c6d11379d8491925c8b4890104163b7b83c3b89c2a79",
+    ".github/skills/design-handoff/SKILL.md": "f2eaaec7d161e2359ff91d8993b93fba5ee25c3fec281beb50d19209116318c7",
+    ".github/skills/design-handoff/references/github-issue-handoff.md": "1ffb9d517553ec75cea5c454f15a3b5998975cbea9cf5ce70a4b0680e3c044a5",
+    ".github/skills/design-handoff/references/visual-spec-page.md": "f3c70857abc207f407861b27c1b5c1bde95f12c053bd7886e34ee7d5ab994125",
+    ".github/skills/design-system-foundation/SKILL.md": "a90a744280516134e51ca46f18ace03cd3cf872b5467741ccec885560095efda",
+    ".github/skills/design-system-foundation/references/component-state-specification.md": "4f1d40b912cf8b61e74af6282b3426e9e0c9ce2bd9c575c686ab8634e7a39d56",
+    ".github/skills/design-system-foundation/references/website-direction.md": "5aa6dc7f7d13ca3e1276a837c025565ead8825ed3e738c435ccffca578951386",
+    ".github/skills/design-tokens-pipeline/SKILL.md": "81fe192c1ed4f2ea704fc54f5c2f18d4a3ea056b6eee4afa0154e3113604ec69",
+    ".github/skills/forms-and-validation/SKILL.md": "dc11b99010f1a8a9c1d94249e449af55ebd071ff5b6c010107513a63109e6e68",
+    ".github/skills/frontend-testing/SKILL.md": "00e2b56c287590ffcb1d15178a45cf51236229824d7a05df6433c4405be54f4a",
+    ".github/skills/github-handoff/SKILL.md": "d6009124599b7e80261a86644fc35958172c91411288be0eabf1eb50044c7f95",
+    ".github/skills/maayan-forge-backend/SKILL.md": "1187206fa30b354147d514de7cf0e44ec844ef945478e6a52c6bbb431bb8f3e2",
+    ".github/skills/maayan-forge-deliver/SKILL.md": "da6ce18fd0f0c853ff6f998b99a98e55198f5e57ad757617d14f26708b6d85a0",
+    ".github/skills/maayan-forge-qa-execute/SKILL.md": "75d31ae332be05676570c3aecdc9370f7a1d4c44182822062cd9444b5cc235c5",
+    ".github/skills/maayan-forge-qa/SKILL.md": "2160e5cfa6007e20fc272017d15c56ebdcf082b00f7ef1b75e1e8c9e9ddec504",
+    ".github/skills/maayan-forge-review/SKILL.md": "71bdb2e39b7281f9d115c68cd3da2cd8c91d8809fcbc2cc01f1374b90eb04048",
+    ".github/skills/nestjs-service-delivery/SKILL.md": "ff97bdbbf0c1f275de3b2552f1a555b8a68f3ba8f9bf3406360cc34ad31b823e",
+    ".github/skills/nestjs-service-delivery/references/backend-standards.md": "5e6b635dc2a624221eb261bd595b25cf98919a3c866d840174089e8063ecf6e2",
+    ".github/skills/project-setup/SKILL.md": "9af673a399698a9f470641d98dbd27f65229f8d9aae134bd46049bbb6b08ff15",
+    ".github/skills/qa-validation/SKILL.md": "e8d0d3cb05701085d25c3bb78372a846311b82383da188586256c630085de1d7",
+    ".github/skills/qa-validation/references/api-data-tables.md": "ba6b07da86c8c6eaa14ff0e2da2c746d42e4b1e5704d88bee414d8577fb02c25",
+    ".github/skills/qa-validation/references/component-contracts.md": "5d11ac847b05b87f57f2c71cdfcb2070f1700a9542d9287a91b37e25b459220d",
+    ".github/skills/qa-validation/references/css-standards.md": "e87a2daf8d6d0c904bb9a4fd5e1548500ebbea371db89033bc7cefb0a0b54b97",
+    ".github/skills/qa-validation/references/frontend-security-forms.md": "810396f49a2941f26ffec8cce04aa95cdbdef00b39e6429913da6a8d3b96a78b",
+    ".github/skills/qa-validation/references/web-quality.md": "8ab0c02efceb74b96f1690ac5d744db29382d8a28dc6c146e0cd705a09c9ff3c",
+    ".github/skills/qa-validation/references/website-discoverability.md": "fd1929c1fa23404702437ff60db04ce997cdaac9cfaebe72404f609827075126",
+    ".github/skills/refactor-safely/SKILL.md": "2d6584806f40cbd6848346bf50bac8a5e0c346340785947ca292a9bb71864b37",
+    ".github/skills/responsive-and-state-design/SKILL.md": "3cd086c49b6b4466064e009e239bf8fae3c9dd72dd2bf45842158685f2899572",
+    ".github/skills/seo-and-web-metadata/SKILL.md": "1b51d8d2be32f88cb9061a5c3d70159762a7109032fb231fcac38c905129b60f",
+    ".github/skills/ui-content-and-microcopy/SKILL.md": "a0945ba3beb7b54968462d7e579d8b611272023d6de0af01f4ca01ae78c50fb2",
+    ".github/skills/ux-flow-design/SKILL.md": "960fb3c10bb97933ecabea99a7451035cbd5c9402cc5b8dd4d5369c57849a1fc",
+    ".github/skills/ux-flow-design/references/discovery-and-architecture.md": "7e84421bf158dea148ccde7b173c692d3d8febabcddc2dfa2947b11de8ad3988",
+    ".github/skills/ux-research-and-validation/SKILL.md": "c38e8ff3c8521b14e3ded6f05271cbd6994529c459e41f3964b949bc8c0bdcf9",
+    ".github/skills/visual-ui-audit/SKILL.md": "a203f9358cc371f796b98210a261306d7414b72166d4a76b45b2ddf4bef0afc0"
+  },
+  "routingVersion": 1,
+  "handoffVersion": 1,
+  "pipeline": [
+    "backend",
+    "qa-execute",
+    "review"
+  ],
+  "roleSkillsVersion": 1,
+  "roleSkills": {
+    "backend": [
+      "nestjs-service-delivery",
+      "backend-testing",
+      "backend-handoff",
+      "api-resilience",
+      "project-setup",
+      "refactor-safely",
+      "dependency-upgrade",
+      "compliance-check",
+      "adr-writer",
+      "github-handoff"
+    ],
+    "qa-execute": [
+      "qa-validation",
+      "github-handoff",
+      "backend-testing"
+    ],
+    "review": [
+      "code-review-checklist",
+      "qa-validation",
+      "backend-review-checklist"
+    ],
+    "qa": [
+      "qa-validation"
+    ]
+  }
+}
