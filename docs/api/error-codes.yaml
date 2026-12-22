@@ -1,7 +1,8 @@
 draft:
   title: Local NestJS Authentication Pilot Error Codes
-  status: Pending
-  description: Draft-only error codes for the authentication endpoints.
+  version: 0.1.0-draft
+  status: Pending human approval
+  scope: Loopback-only isolated pilot; not for staging or production.
 
 errors:
   AUTH_INVALID_REQUEST:
@@ -9,27 +10,37 @@ errors:
     endpoints:
       - POST /auth/register
       - POST /auth/login
-    description: Request validation failed.
+    contentType: application/problem+json
+    description: Request validation failed or JSON was malformed.
 
   AUTH_DUPLICATE_EMAIL:
     httpStatus: 409
     endpoint: POST /auth/register
-    description: The email is already registered.
+    contentType: application/problem+json
+    description: Email is already registered.
     securityRisk: |
-      This 409 response distinguishes an existing account from an available
-      account, creating an account-enumeration risk. The requested 409 behavior
-      is documented for this isolated pilot pending an architect decision.
+      This pilot intentionally distinguishes an existing email from an
+      available email. Account enumeration is accepted only for local testing.
 
   AUTH_INVALID_CREDENTIALS:
     httpStatus: 401
     endpoint: POST /auth/login
-    description: The email or password is invalid.
+    contentType: application/problem+json
+    description: Email or password is invalid; the response is the same for both.
 
-unresolvedArchitectDecisions:
-  - Password policy
-  - Password hashing parameters
-  - JWT expiry
-  - JWT signing and key handling
-  - Rate limiting
-  - Database choice
-  - Account enumeration mitigation
+  AUTH_RATE_LIMITED:
+    httpStatus: 429
+    endpoints:
+      - POST /auth/register
+      - POST /auth/login
+    contentType: application/problem+json
+    retryAfterHeader: true
+    description: Local in-process per-IP limit exceeded.
+
+  AUTH_UNEXPECTED_ERROR:
+    httpStatus: 500
+    endpoints:
+      - POST /auth/register
+      - POST /auth/login
+    contentType: application/problem+json
+    description: Generic error with correlation ID; never expose stack traces.

@@ -3,23 +3,22 @@ info:
   title: Local NestJS Authentication Pilot
   version: 0.1.0-draft
   description: |
-    Draft API contract for an isolated local authentication pilot.
-
-    This document is not approved and does not resolve production security
-    decisions.
+    Draft contract for a loopback-only NestJS authentication pilot.
+    Formal human approval is pending. This contract does not authorize
+    staging or production use.
+servers:
+  - url: http://127.0.0.1:3000
+    description: Local pilot only
 paths:
   /auth/register:
     post:
+      operationId: register
       summary: Register an account
       description: |
-        Creates an account with an email address and password.
-
-        This pilot does not require email verification.
-
-        A duplicate registration returns 409. This response may allow
-        account enumeration because it distinguishes an existing email from
-        an available one.
-      operationId: register
+        Email verification is disabled for this local pilot. A duplicate
+        email returns 409, which reveals account existence. This trade-off
+        is limited to the isolated pilot.
+      security: []
       requestBody:
         required: true
         content:
@@ -28,27 +27,25 @@ paths:
               $ref: '#/components/schemas/RegisterRequest'
       responses:
         '201':
-          description: Account created
+          description: Account created; log in separately to receive a token.
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/AuthResponse'
+                $ref: '#/components/schemas/UserResponse'
         '400':
-          description: Invalid request
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
+          $ref: '#/components/responses/ValidationProblem'
         '409':
-          description: Email is already registered
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
+          $ref: '#/components/responses/DuplicateEmail'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/UnexpectedProblem'
   /auth/login:
     post:
-      summary: Log in with email and password
       operationId: login
+      summary: Log in with email and password
+      description: Unknown email and incorrect password return the same response.
+      security: []
       requestBody:
         required: true
         content:
@@ -61,19 +58,15 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/AuthResponse'
+                $ref: '#/components/schemas/TokenResponse'
         '400':
-          description: Invalid request
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
+          $ref: '#/components/responses/ValidationProblem'
         '401':
-          description: Invalid email or password
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
+          $ref: '#/components/responses/InvalidCredentials'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/UnexpectedProblem'
 components:
   securitySchemes:
     bearerAuth:
@@ -83,6 +76,7 @@ components:
   schemas:
     RegisterRequest:
       type: object
+      additionalProperties: false
       required:
         - email
         - password
@@ -90,11 +84,16 @@ components:
         email:
           type: string
           format: email
+          description: Trim surrounding whitespace and normalize to lowercase.
         password:
           type: string
           format: password
+          minLength: 12
+          maxLength: 128
+          description: Do not trim or log the password.
     LoginRequest:
       type: object
+      additionalProperties: false
       required:
         - email
         - password
@@ -102,29 +101,118 @@ components:
         email:
           type: string
           format: email
+          description: Trim surrounding whitespace and normalize to lowercase.
         password:
           type: string
           format: password
-    AuthResponse:
+          minLength: 1
+          maxLength: 128
+          description: Do not trim or log the password.
+    UserResponse:
       type: object
+      additionalProperties: false
+      required:
+        - id
+        - email
+      properties:
+        id:
+          type: string
+          format: uuid
+        email:
+          type: string
+          format: email
+    TokenResponse:
+      type: object
+      additionalProperties: false
       required:
         - accessToken
         - tokenType
+        - expiresIn
       properties:
         accessToken:
           type: string
-          description: JWT bearer access token
+          description: Signed JWT access token.
         tokenType:
           type: string
           enum:
             - Bearer
+        expiresIn:
+          type: integer
+          enum:
+            - 900
+          description: Access-token lifetime in seconds (15 minutes).
     ErrorResponse:
       type: object
+      additionalProperties: false
       required:
+        - type
+        - title
+        - status
         - code
-        - message
+        - correlation_id
       properties:
+        type:
+          type: string
+          format: uri
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
         code:
           type: string
-        message:
+          enum:
+            - AUTH_INVALID_REQUEST
+            - AUTH_DUPLICATE_EMAIL
+            - AUTH_INVALID_CREDENTIALS
+            - AUTH_RATE_LIMITED
+            - AUTH_UNEXPECTED_ERROR
+        correlation_id:
           type: string
+        errors:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            properties:
+              field:
+                type: string
+              message:
+                type: string
+  responses:
+    ValidationProblem:
+      description: Malformed JSON or request validation failure
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    DuplicateEmail:
+      description: Email is already registered; account existence is disclosed.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    InvalidCredentials:
+      description: Email or password is invalid
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    RateLimited:
+      description: Local per-IP pilot rate limit exceeded
+      headers:
+        Retry-After:
+          description: Seconds to wait before retrying
+          schema:
+            type: integer
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    UnexpectedProblem:
+      description: Unexpected server error; no stack trace is returned.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
