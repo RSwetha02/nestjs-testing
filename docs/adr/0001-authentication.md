@@ -1,6 +1,6 @@
 # ADR-0001: Local NestJS Authentication Pilot
 
-- Status: Proposed; design choices documented, formal repository approval pending
+- Status: Accepted; design choices documented, formal repository approval pending
 - Scope: Loopback-only isolated pilot; not for staging or production
 
 ## Context
