@@ -1,0 +1,35 @@
+draft:
+  title: Local NestJS Authentication Pilot Error Codes
+  status: Pending
+  description: Draft-only error codes for the authentication endpoints.
+
+errors:
+  AUTH_INVALID_REQUEST:
+    httpStatus: 400
+    endpoints:
+      - POST /auth/register
+      - POST /auth/login
+    description: Request validation failed.
+
+  AUTH_DUPLICATE_EMAIL:
+    httpStatus: 409
+    endpoint: POST /auth/register
+    description: The email is already registered.
+    securityRisk: |
+      This 409 response distinguishes an existing account from an available
+      account, creating an account-enumeration risk. The requested 409 behavior
+      is documented for this isolated pilot pending an architect decision.
+
+  AUTH_INVALID_CREDENTIALS:
+    httpStatus: 401
+    endpoint: POST /auth/login
+    description: The email or password is invalid.
+
+unresolvedArchitectDecisions:
+  - Password policy
+  - Password hashing parameters
+  - JWT expiry
+  - JWT signing and key handling
+  - Rate limiting
+  - Database choice
+  - Account enumeration mitigation
