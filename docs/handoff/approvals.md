@@ -1,26 +1,8 @@
 # Authentication Pilot Approval Handoff
 
-- Status: Pending
-- Scope: Local NestJS authentication pilot documentation drafts
+- Status: Approved for isolated local NestJS pilot only
+- Scope: Loopback-only; not for staging or production
 
-## Pending Architect Decisions
-
-- Password policy
-- Password hashing parameters
-- JWT expiry
-- JWT signing and key handling
-- Rate limits
-- Database choice
-- Account-enumeration mitigation
-
-## Requested Draft Choices
-
-- Email/password authentication
-- JWT bearer access token
-- No email verification
-- Duplicate registration response: `409 Conflict`
-- Account-enumeration risk explicitly acknowledged
-
-## Approval Status
-
-All items in this handoff are Pending. No draft in this set is approved.
+Approved: docs/api/openapi.yaml 0.1.0 at commit 9ecefcc7eb3ddf830debb6016314433947ef8282 by RSwetha02
+Approved: docs/api/error-codes.yaml 0.1.0 at commit 9ecefcc7eb3ddf830debb6016314433947ef8282 by RSwetha02
+Approved: docs/adr/0001-authentication.md ADR-0001 rev 1 at commit 9ecefcc7eb3ddf830debb6016314433947ef8282 by RSwetha02
