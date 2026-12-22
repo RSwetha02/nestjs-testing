@@ -1,9 +1,9 @@
 openapi: 3.0.3
 info:
   title: Local NestJS Authentication Pilot
-  version: 0.1.0-draft
+  version: 0.1.0
   description: |
-    Draft contract for a loopback-only NestJS authentication pilot.
+    Accepted contract for a loopback-only NestJS authentication pilot.
     Formal human approval is pending. This contract does not authorize
     staging or production use.
 servers:
